@@ -48,6 +48,8 @@ Others: [+ other_r +]%
 
 [? if ddp_in_government = 1 : Budget: [+ budget +] ?]
 
+[? if cat_mode = 1 : <img src="img/maxwell-cat.gif"> ?]
+
 = Economics
 
 Inflation: [+ inflation_2 +]%
