@@ -295,7 +295,7 @@ go-to: menu
 
 @cat_mode_off
 subtitle: Clicking this will disable Cat mode.
-view-if: cat_mode == 1:
+view-if: cat_mode == 1;
 on-arrival: cat_mode = 0;
 go-to: menu
 
