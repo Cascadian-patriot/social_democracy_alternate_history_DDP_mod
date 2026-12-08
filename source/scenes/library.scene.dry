@@ -19,7 +19,7 @@ Herein contains relevant information about the government and politics of the Ge
 - @factions: Internal factions
 - @figures: Figures and charts
 - @cat_mode: ...Wait what's  this?
-0 @cat_mode_off: Turn off cat mode
+- @cat_mode_off: Turn off cat mode
 - @backSpecialScene: Exit library.
 
 @government
