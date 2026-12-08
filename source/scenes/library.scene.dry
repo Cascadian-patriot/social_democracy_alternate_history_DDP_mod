@@ -18,6 +18,7 @@ Herein contains relevant information about the government and politics of the Ge
 - @paramilitaries: Paramilitary groups
 - @factions: Internal factions
 - @figures: Figures and charts
+- @cat_mode: ...Wait what's  this?
 - @backSpecialScene: Exit library.
 
 @government
@@ -285,6 +286,30 @@ As the Nazi threat has grown too great to ignore, a new current has emerged with
 Strength: [+ republikschutzer_strength : strength +]
 
 Dissent: [+ republikschutzer_dissent : dissent +]
+
+@cat_mode
+go-to: menu
+subtitle: A small cat looks at you, and asks you a question.
+
+"Would you like to turn on cat mode?"
+
+- @cat_mode_on: Turn on cat mode!
+- @cat_mode_no: Don't turn on cat mode.
+- @cat_mode_off: Turn off cat mode.
+
+@cat_mode_on
+on-arrival: cat_mode = 1;
+
+"Meow!"
+
+@cat_mode_no
+
+"Meow..."
+
+@cat_mode_off
+on-arrival: cat_mode = 0;
+
+"Meow..."
 
 
 @figures
