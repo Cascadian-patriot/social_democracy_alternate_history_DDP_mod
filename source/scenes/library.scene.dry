@@ -288,7 +288,6 @@ Strength: [+ republikschutzer_strength : strength +]
 Dissent: [+ republikschutzer_dissent : dissent +]
 
 @cat_mode
-go-to: menu
 subtitle: A small cat looks at you, and asks you a question.
 
 "Would you like to turn on cat mode?"
@@ -298,15 +297,18 @@ subtitle: A small cat looks at you, and asks you a question.
 - @cat_mode_off: Turn off cat mode.
 
 @cat_mode_on
+go-to: menu
 on-arrival: cat_mode = 1;
 
 "Meow!"
 
 @cat_mode_no
+go-to: menu
 
 "Meow..."
 
 @cat_mode_off
+go-to: menu
 on-arrival: cat_mode = 0;
 
 "Meow..."
