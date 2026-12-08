@@ -19,6 +19,7 @@ Herein contains relevant information about the government and politics of the Ge
 - @factions: Internal factions
 - @figures: Figures and charts
 - @cat_mode: ...Wait what's  this?
+0 @cat_mode_off: Turn off cat mode
 - @backSpecialScene: Exit library.
 
 @government
@@ -288,30 +289,14 @@ Strength: [+ republikschutzer_strength : strength +]
 Dissent: [+ republikschutzer_dissent : dissent +]
 
 @cat_mode
-subtitle: A small cat looks at you, and asks you a question.
-
-"Would you like to turn on cat mode?"
-
-- @cat_mode_on: Turn on cat mode!
-- @cat_mode_no: Don't turn on cat mode.
-- @cat_mode_off: Turn off cat mode.
-
-@cat_mode_on
-go-to: menu
+subtitle: Clicking this will enable Cat mode.
 on-arrival: cat_mode = 1;
-
-"Meow!"
-
-@cat_mode_no
 go-to: menu
-
-"Meow..."
 
 @cat_mode_off
-go-to: menu
+subtitle: Clickign this will disable Cat mode.
 on-arrival: cat_mode = 0;
-
-"Meow..."
+go-to: menu
 
 
 @figures
