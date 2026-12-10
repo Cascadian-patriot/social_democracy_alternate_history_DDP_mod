@@ -17,7 +17,7 @@ In our media and campaign materials, who should we consider as our main opponent
 - @anti_dem:The Undemocratic Parties off the <span style="color: var(--kpd-colour);">Left</span> and the [? if nsdap_formed = 0: <span style="color: var(--dap-colour);">far</span>?][? if nsdap_formed = 1: <span style="color: var(--nsdap-colour);">far</span>?]-<span style="color: var(--dnvp-colour);">right</span> - The KPD, DNVP and  [? if dap_formed: <span style="color: var(--dap-colour);">Volkisch movement</span>?][? if nsdap_formed: <span style="color: var(--nsdap-colour);">Volkisch movement</span>?]!
 - @far_right: The [? if dap_formed: <span style="color: var(--dap-colour);">far</span>?][? if nsdap_formed: <span style="color: var(--nsdap-colour);">far</span>?]-<span style="color: var(--dnvp-colour);">right</span>, the DNVP, and [? if dap_formed: DAP ?][? if nsdap_formed: NSDAP ?].
 - @far_left: The <span style="color: var(--kpd-colour);">Far</span>-<span style="color: var(--uspd-colour);">Left</span> parties of the USPD and KPD.
-- @socialist: The <span style="color: var(--spd-colour);">Left</span><span style="color: var(--uspd-colour);">-t</span><span style="color: var(--kpd-colour);">Wing</span> parties of the SPD, USPD and the KPD.
+- @socialist: The <span style="color: var(--spd-colour);">Left</span><span style="color: var(--uspd-colour);">-</span><span style="color: var(--kpd-colour);">Wing</span> parties of the SPD, USPD and the KPD.
 - @easy_discard
 
 @anti_dem
@@ -39,7 +39,7 @@ Attacking the KPD and USPD is popular amongst the Nationalliberale, the Linkslib
 
 @socialist
 on-arrival: enemies = "Socialists"; nationalliberale_strength += 5; linksliberale_strength -= 5; spd_relations -= 5; dnvp_relations += 5; uspd_relations -= 5; kpd_relations -= 5; new_middle_spd -= 4; new_middle_kpd -= 4; new_middle_uspd -= 4; dnvp_relations += 5; dvp_relations += 8
-choose-if: linksliberale_strength + pazifisten_strength > nationalliberale_strength
+choose-if: linksliberale_strength + pazifisten_strength < nationalliberale_strength
 unavailable-subtitle: The left-wing elements of our party will never allow this.
 
 Attacking the KPD, USPD and SPD is unpopular amongst everyone except the National-Liberals. Our support amongst the middle class has increased. Tensions with the left has increased.
