@@ -43,7 +43,7 @@ choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: resources -= 1; sammlung_strength += 5; sammlung_dissent -= 5 if sammlung_dissent > 0; dvp_relation += 3; spd_relation += 3; dnvp_relation += 2; 
 
-The Dutch Vrijzinnig-Democratische Bond and the Scandinavian liberal parties face the same problem we do: staying relevant as a small party squeezed between larger Socialist and Right-wing blocs. Their model of unification with other liberal forces, rather than staying alone, offers a blueprint we may find ourselves needing to follow.
+The Dutch Vrijzinnig-Democratische Bond and the Scandinavian liberal parties face the same problem we do: staying relevant as a small party squeezed between larger Socialist and Right-wing blocs. Their model of being a vital part in any coalition, offers a blueprint we may find ourselves needing to follow.
 
 @paneuropa
 subtitle: -1 resources
