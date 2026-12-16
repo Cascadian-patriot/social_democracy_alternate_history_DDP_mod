@@ -746,7 +746,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             // govt
             'agricultural_policy', 'domestic_enemies', 'fiscal_policy',
             'foreign_policy', 'judiciary', 'labor_affairs', 'military_policy',
-            'police', 'prussian_affairs', 'shuffle_cabinet', 'social_welfare',
+            'police', 'prussian_affairs', 'schacht_new_plan', 'shuffle_cabinet', 'social_welfare',
             'homosexual_rights', 'economic_policy', 'economic_affairs', 'coalition_affairs',
             'war_guilt', 'womens_rights', 'economic_democracy',
             'dealing_with_toleration',
@@ -796,6 +796,7 @@ Q.labor_affairs_timer = 0;
 Q.military_policy_timer = 0;
 Q.police_timer = 0;
 Q.prussian_affairs_timer = 0;
+Q.schacht_new_plan_timer = 0;
 Q.shuffle_cabinet_timer = 0;
 Q.social_welfare_timer = 0;
 Q.war_guilt_timer = 0;
@@ -846,6 +847,14 @@ Q.reichsbank_relation = 0;
 Q.schacht_reichsbank_president = 0;
 Q.schacht_plan_stage = 0;
 Q.stabilized_economy = 0;
+
+Q.mefo_start = 0;
+Q.mefo_level = 0;
+Q.secret_army = 0;
+Q.mefo_debt = 0;
+Q.mefo_debt_time = 0;
+Q.mefo_repayment_cost = 0;
+Q.mefo_remaining_turns = 0;
 !}
 
 
