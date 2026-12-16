@@ -1,0 +1,71 @@
+title: Schacht New Plan
+new-page: true
+is-card: true
+tags: govt_affairs, cabinet
+on-arrival: schacht_new_plan_timer = 6; month_actions += 1;
+view-if: schacht_plan_stage = 4 and ddp_in_government = 1 and (finance_minister_party = "DDP" or finance_minister_party = "LVP") and schacht_new_plan_timer <= 0 and (mefo_level > 0 or (schacht_reichsbank_president = 1 and (right_wing_lvp = 1 or ideology = "nationalliberale")))
+card-image: img/portraits/SchachtHjalmar.jpg
+
+= Schacht New Plan
+
+[? if mefo_start = 1 : Rearmament level: [+ mefo_level +]/3. ?]
+
+[? if mefo_start = 1 : Secret army strength: [+ secret_army +] thousand troops. ?]
+
+[? if mefo_start = 1 : Outstanding MEFO debt: [+ mefo_repayment_cost +] budget. ?]
+
+[? if mefo_debt > 0 : Estimated turns until repayment: [+ mefo_remaining_turns +]. ?]
+
+[? if mefo_start = 1 and mefo_level = 0 : Our secret rearmament program has been suspended. ?]
+
+[? if mefo_level = 1 : Our secret rearmament program is progressing slowly. ?]
+
+[? if mefo_level = 2 : Our secret rearmament program is expanding. ?]
+
+[? if mefo_level = 3 : Our secret rearmament program is operating at full capacity. ?]
+
+- @start_mefo: Implement MEFO bills.
+- @increase_mefo: Increase Remilitarization.
+- @decrease_mefo: Decrease Remilitarization.
+- @root: Maintain our current policy.
+- @easy_discard
+
+@start_mefo
+subtitle: Free, for now at least.
+view-if: mefo_start = 0
+choose-if: schacht_reichsbank_president = 1 and (right_wing_lvp = 1 or ideology = "nationalliberale")
+unavailable-subtitle: [? if schacht_reichsbank_president = 0 : Schacht is not currently President of the Reichsbank. ?] [? if right_wing_lvp = 0 and ideology != "nationalliberale" : Our party does not support a right-wing economic policy. ?]
+on-arrival: mefo_start = 1; mefo_level = 1; mefo_debt_time = 48; dvp_relation += 4; dnvp_relation += 3; economic_growth += 0.4; unemployed -= 0.4 if unemployed >= 1.4; coalition_dissent += 1 if (spd_in_government or uspd_in_government or kpd_in_government) and not in_ddp_majority; coalition_dissent -= 1 if (not spd_in_government and not uspd_in_government and not kpd_in_government and not in_ddp_majority and coalition_dissent > 0)
+
+We're implementing the MEFO bills proposal from our renowned economist Hjalmar Schacht. It'll make us able to remilitarize the Reich's army, right under the Allied noses!
+
+@increase_mefo
+subtitle: For how long we'll be able to do this?
+view-if: mefo_start = 1
+choose-if: mefo_level < 3 and (mefo_debt_time > 0 or mefo_debt = 0) and schacht_reichsbank_president = 1 and (right_wing_lvp = 1 or ideology = "nationalliberale")
+unavailable-subtitle: [? if mefo_level >= 3 : We have reached the maximum level of rearmament. ?] [? if mefo_debt_time <= 0 and mefo_debt > 0 : We must repay our outstanding MEFO bills first. ?] [? if schacht_reichsbank_president = 0 : Schacht is no longer President of the Reichsbank. ?] [? if right_wing_lvp = 0 and ideology != "nationalliberale" : Our party no longer supports this economic policy. ?]
+on-arrival: mefo_debt_time = 48 if (mefo_level == 0 and mefo_debt == 0); mefo_level += 1; dvp_relation += 3; dnvp_relation += 3; economic_growth += 0.2; unemployed -= 0.2 if unemployed >= 1.2; coalition_dissent += 1 if (spd_in_government or uspd_in_government or kpd_in_government) and not in_ddp_majority; coalition_dissent -= 1 if (not spd_in_government and not uspd_in_government and not kpd_in_government and not in_ddp_majority and coalition_dissent > 0)
+
+[? if mefo_level = 1 : We have resumed the suspended MEFO bills program. Companies are once again receiving government orders, but any outstanding obligations from our previous efforts remain. ?]
+
+[? if mefo_level >= 2 : We're expanding the MEFO bills program, continuing to actively remilitarize, against all the restrictions posed on us by Versailles' Treaty. But for how long we'll be able not to pay for our rearmament? We eventually will NEED to repay the companies? Right? ?]
+
+@decrease_mefo
+subtitle: We'll slow down remilitarization, for now.
+view-if: mefo_start = 1
+choose-if: mefo_level > 0
+unavailable-subtitle: [? if mefo_level = 0 : Our rearmament program has already been suspended. ?]
+on-arrival: mefo_level -= 1; unemployed += 0.3; inflation -= 0.2; economic_growth -= 0.2; dvp_relation -= 3; dnvp_relation -= 4; coalition_dissent -= 1 if ((spd_in_government or uspd_in_government or kpd_in_government) and not in_ddp_majority and coalition_dissent > 0); coalition_dissent += 1 if (not spd_in_government and not uspd_in_government and not kpd_in_government and not in_ddp_majority)
+
+[? if mefo_level > 0 : Due to our extensive remilitarization and inability to repay the companies the MEFO bills we gave them, we need to slow down our militarization efforts, for now. Right is furious at us, for not continuing the rearmament, while left is laughing at our failure. ?]
+
+[? if mefo_level = 0 : We have suspended the issuance of new MEFO bills. With the rearmament program halted, some workers have lost their jobs. However, we are still obliged to redeem the bills already issued. ?]
+
+# schacht_plan_stage: 4 means that the party has adopted Schacht's New Plan.
+# mefo_start: Whether the MEFO bills program has ever been introduced. (0 = Not introduced, 1 = Introduced.)
+# mefo_level: Current intensity of the MEFO bills program. (0 = Suspended, 1 = Limited, 2 = Expanded, 3 = Maximum.)
+# secret_army: Accumulated secret military strength. This remains separate from reichswehr_strength until officially integrated.
+# mefo_debt: Outstanding MEFO bill debt. Every 24 debt units require 1 budget to repay, rounded up.
+# mefo_repayment_cost: Current budget required to redeem all outstanding MEFO bills.
+# mefo_debt_time: Remaining repayment allowance. Initially 48, equivalent to two years at level 1. Higher rearmament levels consume this allowance faster.
+# mefo_remaining_turns: Estimated turns until repayment at the current policy intensity.
