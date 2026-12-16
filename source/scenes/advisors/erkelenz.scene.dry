@@ -25,8 +25,8 @@ go-to: labor_rights
 
 @trade_unions
 title: 'Modernise' the trade unions
-subtitle: -1 resource, Perhaps we can improve our standing in the new middle class while attract working class voters?
-choose-if: advisor_action_timer = 0
+subtitle: -1 resource, Perhaps we can improve our standing in the new middle class while attracting working-class voters?
+choose-if: advisor_action_timer = 0 and resources > 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: resources -= 1;  workers_ddp += 6*(1-dissent); new_middle_ddp += 5*(1-dissent); 
 
