@@ -45,8 +45,3 @@ choose-if: advisor_action_timer = 0 and reichsbanner_formed == 1
 unavailable-subtitle:  [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if reichsbanner_formed == 0 : The reichsbanner has not yet been formed. ?]
 on-arrival: advisor_action_timer = 6; reichsbanner_timer -= 6; last_advisor_action = 1  
 go-to: reichsbanner
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                                                                                                                                                
