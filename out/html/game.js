@@ -238,12 +238,16 @@
         return '<span style="color: #FF0000;">Very high</span>';
     }
 
-    //To check if extra dynamic or not
-    function getDynamicTooltipContent(searchString, baseTooltip) {
-        var Q = window.dendryUI && window.dendryUI.dendryEngine && window.dendryUI.dendryEngine.state ? 
-                window.dendryUI.dendryEngine.state.qualities : null;
+  //To check if extra dynamic or not
+  function getDynamicTooltipContent(searchString, baseTooltip) {
+    var Q =
+      window.dendryUI &&
+      window.dendryUI.dendryEngine &&
+      window.dendryUI.dendryEngine.state
+        ? window.dendryUI.dendryEngine.state.qualities
+        : null;
 
-        if (!Q) return baseTooltip.explanationText;
+    if (!Q) return baseTooltip.explanationText;
 
        if (searchString === 'KPD' && Q.kpd_relation !== undefined) {
             var relationText = getRelationshipText(Q.kpd_relation); 
@@ -372,49 +376,54 @@
 
     }
 
-    window.getDynamicTooltipContent = getDynamicTooltipContent;
+  window.getDynamicTooltipContent = getDynamicTooltipContent;
 
-    function applyWholesome(str) {
-        const allWords = new Set([
-            ...tooltipList.map(t => t.searchString),
-            ...colourList.map(c => c.word)
-        ]);
+  // Credits to Communist45 on the SDAAH Discord!
+  function applyWholesome(str) {
+    const allWords = new Set([
+      ...tooltipList.map((t) => t.searchString),
+      ...colourList.map((c) => c.word),
+    ]);
 
-        // Escape special regex characters in the words
-        const escapedWords = [...allWords].map(word => 
-            word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        );
+    // Escape special regex characters in the words
+    const escapedWords = [...allWords].map((word) =>
+      word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    );
 
-        //fix for longer words not showing up if they contained smaller entry words inside of them
-        escapedWords.sort((a, b) => b.length - a.length);
+    //fix for longer words not showing up if they contained smaller entry words inside of them
+    escapedWords.sort((a, b) => b.length - a.length);
 
-        const regex = new RegExp(`\\b(${escapedWords.join('|')})\\b`, 'g');
+    const regex = new RegExp(`\\b(${escapedWords.join("|")})\\b`, "g");
 
-        return str.replace(/(<(?:span|strong)[^>]*>.*?<\/(?:span|strong)>|<[^>]+>|[^<]+)/g, (segment) => {
-            if (segment.startsWith('<')) return segment;
+    return str.replace(
+      /(<(?:span|strong)[^>]*>.*?<\/(?:span|strong)>|<[^>]+>|[^<]+)/g,
+      (segment) => {
+        if (segment.startsWith("<")) return segment;
 
-            return segment.replace(regex, (match) => {
-                const tooltip = tooltipList.find(t => t.searchString === match);
-                const colour = colourList.find(c => c.word === match);
+        return segment.replace(regex, (match) => {
+          const tooltip = tooltipList.find((t) => t.searchString === match);
+          const colour = colourList.find((c) => c.word === match);
 
-                let style = colour ? colour.style : '';
-                let innerText = match;
+          let style = colour?.style || "";
+          let tooltipColor = tooltip?.tooltipColor || "#000";
+          let innerText = match;
 
-                if (colour && colour.img) {
-                    innerText = `<img src="${colour.img}" class="p_icon" alt="">${innerText}`;
-                }
+          if (colour && colour.img) {
+            innerText = `<img src="${colour.img}" class="p_icon" alt="">${innerText}`;
+          }
 
-                if (tooltip) {
-                    var tooltipContent = getDynamicTooltipContent(match, tooltip);
-                    return `<span class='mytooltip' style='${style}'>${innerText}<span class='mytooltiptext'>${tooltipContent}</span></span>`;
-                } else if (colour) {
-                    return `<span style='${style}'>${innerText}</span>`;
-                }
+          if (tooltip) {
+            var tooltipContent = getDynamicTooltipContent(match, tooltip);
+            return `<span class='mytooltip' style='${style}'>${innerText}<span style="border-bottom-color: ${tooltipColor}; --arrow_color: ${tooltipColor}" class='mytooltiptext'>${tooltipContent}</span></span>`;
+          } else if (colour) {
+            return `<span style='${style}'>${innerText}</span>`;
+          }
 
-                return match;
-            });
+          return match;
         });
-    }
+      },
+    );
+  }
 
   // populates the checkboxes in the options view
   window.populateOptions = function() {
