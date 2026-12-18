@@ -512,69 +512,6 @@
       window.updateNewsSidebar();
   };
 
-  function ensureExecutiveCard() {
-      var handUl = document.querySelector('ul.hand');
-      if (!handUl) return;
-
-      if (handUl.querySelector('li.executive-fixed')) {
-          handUl.classList.add('has-executive');
-          return;
-      }
-
-      var li = document.createElement('li');
-      li.className = 'card-in-hand executive-fixed';
-
-      var a = document.createElement('a');
-      a.className = 'card';
-      a.setAttribute('href', '#');
-      a.setAttribute('card-id', 'executive');
-      a.setAttribute('title', 'Executive');
-
-      var img = document.createElement('img');
-      img.className = 'card-img';
-      img.src = 'img/1920s_Reichstag.webp';
-      img.style.filter = 'grayscale(100%)';
-      a.appendChild(img);
-
-      var caption = document.createElement('span');
-      caption.className = 'card-caption';
-      caption.textContent = 'Executive';
-
-      li.appendChild(a);
-      li.appendChild(caption);
-      handUl.appendChild(li);
-      handUl.classList.add('has-executive');
-
-      a.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (window.dendryUI && window.dendryUI.dendryEngine) {
-              window.dendryUI.dendryEngine.goToScene('execute');
-          }
-      });
-  }
-
-  function watchHandForExecutiveCard() {
-      var handUl = document.querySelector('ul.hand');
-      if (!handUl || handUl.dataset.executiveObserverAttached === 'true') return;
-
-      handUl.dataset.executiveObserverAttached = 'true';
-
-      var observer = new MutationObserver(function() {
-          if (!document.querySelector('ul.hand li.executive-fixed')) {
-              setTimeout(ensureExecutiveCard, 0);
-          }
-      });
-
-      observer.observe(handUl, {
-          childList: true,
-          subtree: true
-      });
-  }
-
-  window.ensureExecutiveCard = ensureExecutiveCard;
-  window.watchHandForExecutiveCard = watchHandForExecutiveCard;
-
   // Consolidated onDisplayContent function
   window.onDisplayContent = function() {
       window.updateSidebar();
