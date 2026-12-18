@@ -31,6 +31,7 @@ body.dark-mode {
   --tab-hover-color: #242424;
   --card-border-color: #4c4c4c;
   --card-bg-color: #3f3f3f;
+  --arrow-color: #000;
 }
 body.dark-mode #content {
   border-style: double;
@@ -396,28 +397,33 @@ img.inline-img.icon {
 .tab_button.active {
     background-color: var(--content-bg-color);
 }
+/* tooltips from originalname/Dynamic Dev, edited by Communist45, from dynamic_biennio_rosso_alternate_history*/
 .mytooltip {
   position: relative;
-  cursor: pointer;
-  /* tooltips from originalname/Dynamic Dev, edited by Communist45*/
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
   background-color: transparent;
   padding: 2px 1px;
 }
-.mytooltip:hover { background-color: rgb(100, 140, 220); }
+.mytooltip:hover { 
+  /* background-color: var(--content-bg-color); */
+  text-decoration: underline;
+}
 
 .mytooltip .mytooltiptext {
   position: fixed;
   z-index: 999999;
   width: 130px;
-  background: #f3f3e3;
-  color: #3b1f0a;
+  background: var(--content-bg-color);
+  color: var(--text-color);
   text-align: left;
-  border-radius: 20px;
+  border-radius: 8px;
   padding: 12px 14px;
   opacity: 0;
   transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
-  border: 2px solid #c00000;
-  outline: 2px solid #D3C24D;
+  border-bottom: 3.5px solid;
+  border-bottom-color: #000;
   pointer-events: none;
   font-size: 14px !important;
   line-height: 1.5em !important;
@@ -426,26 +432,26 @@ img.inline-img.icon {
   transform: translateY(5px);
   text-align: center;
 }
-.mytooltip:hover .mytooltiptext { opacity: 1; }
+.mytooltip:hover .mytooltiptext { 
+  opacity: 1; 
+}
 .mytooltip .mytooltiptext img { display: block; margin: 0 auto 4px auto; max-width: 90%; height: auto; }
 
 .mytooltip .mytooltiptext {
-  bottom: auto;
-  top: calc(var(--mouse-y, 0px) - 20px);
+  top: calc(var(--mouse-y, 0px) - 10px);
   left: calc(var(--mouse-x, 0px));
   transform: translate(-50%, -100%);
 }
 
-body.dark-mode .mytooltip:hover {
-    background-color: rgb(60, 90, 160);
-}
-
-body.dark-mode .mytooltip .mytooltiptext {
-    background: #171515;
-    color: #e0e0e0;
-    border: 2px solid #c00000;
-    outline: 2px solid #D3C24D;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+.mytooltip .mytooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%; /* At the bottom of the tooltip */
+  left: 50%;
+  margin-left: -10px;
+  border-width: 10px;
+  border-style: solid;
+  border-color: var(--arrow_color) transparent transparent transparent;
 }
 .tab_button:hover {
     background-color: var(--tab-hover-color);
