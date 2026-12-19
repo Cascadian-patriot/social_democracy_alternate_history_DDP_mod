@@ -38,13 +38,14 @@ Reichstag composition:
 SPD: [+ spd_r +]%
 USPD: [+ uspd_r +]%
 [? if sapd_formed and sapd_r > 0: SAPD: [+ sapd_r +]% ?]
+DHP: [+ dhp_r +]%
+BB: [+ bb_r +]%
 Z + BVP: [+ z_r +]%
 KPD: [+ kpd_r +]%
 DVP: [+ dvp_r +]%
 DNVP: [+ dnvp_r +]%
 [? if nsdap_formed: NSDAP: [+ nsdap_r +]% ?]
 [? if dap_formed: DAP: [+ dap_r +]% ?]
-Others: [+ other_r +]%
 
 [? if ddp_in_government = 1 : Budget: [+ budget +] ?]
 
