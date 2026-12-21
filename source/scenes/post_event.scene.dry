@@ -129,21 +129,19 @@ if (Q.month_actions >= 1) {
         }
     }
 
-    // mefo timers
-    if (Q.mefo_start === 1) {
+        // MEFO bills
+    if (Q.schacht_plan_stage === 5 && Q.mefo_debt_time > 0) {
         var mefoLevel = Q.mefo_level;
         var mefoRate = [1, 1, 1.5, 2][mefoLevel];
 
-        if (Q.mefo_debt_time > 0) {
-            Q.secret_army += [0, 1, 2, 3][mefoLevel];
-            Q.unemployed = Math.max(1, Q.unemployed - [0, 0.05, 0.08, 0.10][mefoLevel]);
-            Q.inflation += [0, 0.02, 0.04, 0.08][mefoLevel];
-            Q.mefo_debt += [0, 1, 2, 4][mefoLevel];
-            Q.mefo_debt_time = Math.max(0, Q.mefo_debt_time - mefoRate);
-        }
+        Q.secret_army += mefoLevel;
 
-        Q.mefo_repayment_cost = Math.ceil(Q.mefo_debt / 24);
-        Q.mefo_remaining_turns = Math.ceil(Q.mefo_debt_time / mefoRate);
+        Q.unemployed = Math.max(1, Q.unemployed - [0, 0.05, 0.08, 0.10][mefoLevel]);
+        Q.inflation += [0, 0.02, 0.04, 0.08][mefoLevel];
+
+        Q.mefo_debt += [0, 1, 2, 4][mefoLevel];
+
+        Q.mefo_debt_time = Math.max(0, Q.mefo_debt_time - mefoRate);
     }
 
     // append to historical party support records
