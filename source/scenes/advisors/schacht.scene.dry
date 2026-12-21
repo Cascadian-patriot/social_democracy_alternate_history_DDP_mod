@@ -57,5 +57,5 @@ Hjalmar Schacht has convinced the party to adopt his plan! With it, we will be a
 
 # reichsbank_relation : relation with reichsbank
 # schacht_reichsbank_president : 0 = not currently president, 1 = currently president
-# schacht_plan_stage : Showing Schacht's new plan stage (0: not started, 1–2: developing, 3: completed, 4: adopted)
+# schacht_plan_stage : Showing Schacht's new plan stage (0: not started, 1–2: developing, 3: completed, 4: adopted in party, 5: adopted in country)
 # stabilized_economy : 0 = economic stabilization not achieved, 1 = achieved
