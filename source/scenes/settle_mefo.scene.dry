@@ -1,0 +1,14 @@
+title: Settle MEFO bills
+on-arrival: {!
+    var choice = this.state.sceneId.split(".").pop();
+
+    var debt = Math.round(Q.mefo_debt * 10);
+
+    var total = Math.ceil(debt / 24);
+
+    var payment = choice === "repay_older_mefo" ? Math.ceil(total / 5) : total;
+
+    Q.budget = (Math.round(Q.budget * 10) - payment) / 10;
+
+    Q.mefo_debt = Math.max(0, debt - payment * 24) / 10;
+!}
