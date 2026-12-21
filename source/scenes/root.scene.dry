@@ -848,13 +848,11 @@ Q.schacht_reichsbank_president = 0;
 Q.schacht_plan_stage = 0;
 Q.stabilized_economy = 0;
 
-Q.mefo_start = 0;
+// MEFO bills
 Q.mefo_level = 0;
 Q.secret_army = 0;
 Q.mefo_debt = 0;
 Q.mefo_debt_time = 0;
-Q.mefo_repayment_cost = 0;
-Q.mefo_remaining_turns = 0;
 !}
 
 
