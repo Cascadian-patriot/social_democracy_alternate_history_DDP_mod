@@ -59,7 +59,32 @@ Inflation: [+ inflation_2 +]%
 
 Economic growth: [+ economic_growth_2 +]%
 
+{!<div id="mefo-status"></div>
+<script>
+(function() {
+    var box = document.getElementById("mefo-status");
+    var Q = window.dendryUI.dendryEngine.state.qualities;
 
+    if (!box || Q.schacht_plan_stage !== 5) return;
+
+    var debt = Math.round(Q.mefo_debt * 10);
+    var cost = Math.ceil(debt / 24) / 10;
+    var rate = [1, 1, 1.5, 2][Q.mefo_level];
+    var turns = Math.ceil(Q.mefo_debt_time / rate);
+
+    var html = "<h1>MEFO Bills</h1>";
+
+    html += "<p>Outstanding debt: " + cost.toFixed(1) + " budget";
+
+    if (debt > 0 && turns <= 0) {
+        html += '<br><strong style="color: var(--link-color, red);">Repay debt NOW</strong>';
+    } else if (debt > 0) {
+        html += "<br>Repayment due in " + turns + (turns === 1 ? " turn." : " turns.");
+    }
+
+    box.innerHTML = html + "</p>";
+})();
+</script>!}
 
 # = Public Opinion
 
