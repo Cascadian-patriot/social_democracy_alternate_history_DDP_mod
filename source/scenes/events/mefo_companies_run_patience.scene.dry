@@ -10,7 +10,7 @@ on-display: {!
         var rate = [1, 1, 1.5, 2][Q.mefo_level];
         var summary = "Available budget: " + Q.budget.toFixed(1) + ". Full repayment: " + (total / 10).toFixed(1) + ".";
 
-        if (part < total) {
+        if (Q.mefo_debt >= 12) {
             summary += " Paying " + (part / 10).toFixed(1) + " now leaves " + ((total - part) / 10).toFixed(1) + " outstanding. At the current level, payment will be due again in " + Math.ceil(12 / rate) + " turns.";
         }
 
