@@ -1,0 +1,69 @@
+title: Companies Have Run Out of Patience!
+subtitle: They want their money back!
+view-if: schacht_plan_stage = 5 and mefo_debt > 0 and mefo_debt_time <= 0
+new-page: true
+on-display: {!
+    var quote = document.getElementById("mefo-quote");
+    if (quote) {
+        var total = Math.ceil(Q.mefo_debt * 10 / 24);
+        var part = Math.ceil(total / 5);
+        var rate = [1, 1, 1.5, 2][Q.mefo_level];
+        var summary = "Available budget: " + Q.budget.toFixed(1) + ". Full repayment: " + (total / 10).toFixed(1) + ".";
+
+        if (part < total) {
+            summary += " Paying " + (part / 10).toFixed(1) + " now leaves " + ((total - part) / 10).toFixed(1) + " outstanding. At the current level, payment will be due again in " + Math.ceil(12 / rate) + " turns.";
+        }
+
+        quote.textContent = summary;
+    }
+!} 
+tags: event
+
+= Companies Have Run Out of Patience!
+
+In previous years, thanks to Hjalmar Schacht, the architect of the MEFO bills scheme, we embarked on a new policy of rearmament. Until now, we have managed to avoid paying for our extensive rearmament, keeping its costs outside the restrictions imposed upon us by the shameful Treaty of Versailles on June 28, 1919.
+
+But it seems that the companies we paid with MEFO bills are not particularly pleased with our rearmament policy and WANT THEIR MONEY BACK!!!
+
+They are demanding an official explanation of when they can expect to receive their money!
+
+{!<p id="mefo-quote"></p>!}
+
+- @repay_all_mefo: Repay Their Bills!
+- @repay_older_mefo: Repay the Older Bills and Promise to Repay the Newer Ones Later!
+- @promise_repay_mefo: Promise to Repay Them Soon...
+- @refuse_repay_mefo: Refuse to Repay Them!!!
+
+@repay_all_mefo
+subtitle: Redeem every outstanding MEFO bill.
+choose-if: budget * 24 + 0.000001 >= mefo_debt
+unavailable-subtitle: The Treasury cannot cover the full amount.
+on-arrival: mefo_debt_time = 0; mefo_debt_time = 48 if mefo_level > 0
+call: settle_mefo
+
+The last of the companies' representatives has left with a Treasury receipt. Every outstanding bill has been paid.
+
+@repay_older_mefo
+subtitle: Pay one fifth of the outstanding MEFO bills.
+view-if: mefo_debt > 12
+choose-if: budget * 120 + 0.000001 >= mefo_debt
+unavailable-subtitle: We don't even have the money to redeem the older bills...
+on-arrival: mefo_debt_time = 12; capital_strike_progress -= 1 if capital_strike_progress > 0; capital_strike_progress = 0 if capital_strike_progress < 0
+call: settle_mefo
+
+We have redeemed the oldest bills. The companies have agreed to wait for the balance, but they want a firm date for the next payment.
+
+@promise_repay_mefo
+subtitle: They will give us only one chance.
+max-visits: 1
+on-arrival: mefo_debt_time = 6; capital_strike_progress += 1; dvp_relation -= 2
+
+We assure the companies that everything is going splendidly and that they will receive their money soon. They reluctantly agree to wait.
+
+Rumors are spreading that we have no money to redeem the bills and that we never will. That is an outright lie! Right?
+
+@refuse_repay_mefo
+subtitle: What?!
+on-arrival: schacht_plan_stage = 6; mefo_level = 0; mefo_debt_time = 0; capital_strike_progress += 4; unemployed += 2; economic_growth -= 1; dvp_relation -= 6; dnvp_relation -= 4; ddp_industrial_backing -= 1 if ddp_industrial_backing > 0; ddp_industrial_backing = 0 if ddp_industrial_backing < 0; coalition_dissent += 1 if (ddp_in_government and not in_ddp_majority)
+
+We have informed the companies that we will not be redeeming their MEFO bills. Upon hearing this, some of the companies' representatives stormed out of the room in a rage, while others began shouting at us.
