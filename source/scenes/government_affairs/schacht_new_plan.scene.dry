@@ -3,7 +3,7 @@ new-page: true
 is-card: true
 tags: govt_affairs, cabinet
 on-arrival: schacht_new_plan_timer = 6; month_actions += 1;
-view-if: schacht_plan_stage >= 4 and ddp_in_government = 1 and (finance_minister_party = "DDP" or finance_minister_party = "LVP") and schacht_new_plan_timer <= 0 and (mefo_level > 0 or (schacht_reichsbank_president = 1 and (right_wing_lvp = 1 or ideology = "nationalliberale")))
+view-if: (schacht_plan_stage = 4 or schacht_plan_stage = 5) and ddp_in_government = 1 and (finance_minister_party = "DDP" or finance_minister_party = "LVP") and schacht_new_plan_timer <= 0 and (mefo_level > 0 or (schacht_reichsbank_president = 1 and (right_wing_lvp = 1 or ideology = "nationalliberale")))
 card-image: img/portraits/SchachtHjalmar.jpg
 
 = Schacht New Plan
