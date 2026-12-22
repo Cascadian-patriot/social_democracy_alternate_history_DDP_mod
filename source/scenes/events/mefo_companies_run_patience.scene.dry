@@ -45,7 +45,7 @@ The last of the companies' representatives has left with a Treasury receipt. Eve
 
 @repay_older_mefo
 subtitle: Pay one fifth of the outstanding MEFO bills.
-view-if: mefo_debt > 12
+view-if: mefo_debt >= 12
 choose-if: budget * 120 + 0.000001 >= mefo_debt
 unavailable-subtitle: We don't even have the money to redeem the older bills...
 on-arrival: mefo_debt_time = 12; capital_strike_progress -= 1 if capital_strike_progress > 0; capital_strike_progress = 0 if capital_strike_progress < 0
