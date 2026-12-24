@@ -272,7 +272,7 @@ Q.hamburger_integrated = 0;
 
 // Soldatenwehr
 // if strenghtened during kapp putsch increased
-Q.soldatenwehr_strenghtened_1 = 0;
+Q.soldatenwehr_strengthened_1 = 0;
 Q.soldatenwehr_available = 0;
 
 
@@ -538,6 +538,11 @@ Q.ddp_full_name = "German Democratic Party";
 Q.ddp_full_name_german = "Deutsche Demokratische Partei";
 Q.img_leader = "img/naumann.jpeg";
 Q.name_leader = "Friedrich Naumann";
+
+// parties drawn in the election history graphs (extend when new parties form)
+Q.parties_graph = ['spd', 'kpd', 'ddp', 'z', 'dvp', 'dnvp', 'nsdap', 'other'];
+// display name of the Centre Party in result tables and graphs
+Q.z_party_name = 'Center';
 
 // array of objects of the form {date: Date(), spd: 10, kpd: 12, ...} for each election
 Q.election_records = [];
@@ -833,7 +838,7 @@ Q.hopker_aschoff_advisor = 0;
 Q.stolper_advisor = 0;
 
 // Pazifisten advisors
-Q.quidde_advisor = 0;
+Q.quide_advisor = 0;
 Q.tantzen_advisor = 0;
 Q.von_schoenaich_advisor = 0;
 Q.luth_advisor = 0;
