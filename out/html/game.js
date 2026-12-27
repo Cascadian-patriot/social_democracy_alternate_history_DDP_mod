@@ -667,3 +667,4 @@ window.onload = function() {
       window.addEventListener(t, hide, true);
     });
   })();
+}());   
