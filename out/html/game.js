@@ -625,26 +625,33 @@ window.onload = function() {
   };
 
   (function () {
-    var box = document.createElement('div');
-    box.id = 'tooltip_box';
-    document.body.appendChild(box);
+    var box = null;
     var current = null;
-
-    function hide() { current = null; box.style.display = 'none'; }
+    function getBox() {
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'tooltip_box';
+        document.body.appendChild(box);
+      }
+      return box;
+    }
+    function hide() { current = null; if (box) box.style.display = 'none'; }
     function place(x, y) {
-      box.style.left = x + 'px';
-      box.style.top = (y - 10) + 'px';
+      var b = getBox();
+      b.style.left = x + 'px';
+      b.style.top = (y - 10) + 'px';
     }
     function show(host, x, y) {
       var src = host.querySelector('.mytooltiptext');
       if (!src) return;
+      var b = getBox();
       if (current !== host) {
-        box.innerHTML = src.innerHTML;
-        box.style.borderBottomColor = src.style.borderBottomColor || '#000';
-        box.style.setProperty('--arrow_color', src.style.getPropertyValue('--arrow_color') || '#000');
+        b.innerHTML = src.innerHTML;
+        b.style.borderBottomColor = src.style.borderBottomColor || '#000';
+        b.style.setProperty('--arrow_color', src.style.getPropertyValue('--arrow_color') || '#000');
         current = host;
       }
-      box.style.display = 'block';
+      b.style.display = 'block';
       place(x, y);
     }
     document.addEventListener('mouseover', function (e) {
