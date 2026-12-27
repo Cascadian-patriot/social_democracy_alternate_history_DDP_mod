@@ -534,6 +534,10 @@
   };
 
 window.onload = function() {
+
+    if (typeof window.dendryUI.font_size !== 'number' || isNaN(window.dendryUI.font_size)) {
+        window.dendryUI.font_size = 1.1;
+    }
     window.dendryUI.loadSettings({show_portraits: false});
     if (window.dendryUI.dark_mode) {
         document.body.classList.add('dark-mode');
