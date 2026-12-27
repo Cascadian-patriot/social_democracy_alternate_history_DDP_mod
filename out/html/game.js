@@ -624,38 +624,39 @@ window.onload = function() {
       return bar;
   };
 
-(function () {
-  var box = document.createElement('div');
-  box.id = 'tooltip_box';
-  document.body.appendChild(box);
-  var current = null;
+  (function () {
+    var box = document.createElement('div');
+    box.id = 'tooltip_box';
+    document.body.appendChild(box);
+    var current = null;
 
-  function hide() { current = null; box.style.display = 'none'; }
-  function place(x, y) {
-    var w = box.offsetWidth, h = box.offsetHeight;
-    var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
-    var top = y - h - 20;
-    if (top < 8) top = y + 24;
-    box.style.left = left + 'px';
-    box.style.top = top + 'px';
-  }
-  function show(host, x, y) {
-    var src = host.querySelector('.mytooltiptext');
-    if (!src) return;
-    if (current !== host) { box.innerHTML = src.innerHTML; current = host; }
-    box.style.display = 'block';
-    place(x, y);
-  }
-  document.addEventListener('mouseover', function (e) {
-    var host = e.target.closest && e.target.closest('.mytooltip');
-    if (host) show(host, e.clientX, e.clientY); else if (current) hide();
-  });
-  document.addEventListener('mousemove', function (e) {
-    if (!current) return;
-    if (!document.body.contains(current)) hide(); else place(e.clientX, e.clientY);
-  });
-  document.addEventListener('mouseleave', hide);
-  ['click', 'scroll', 'keydown', 'blur'].forEach(function (t) {
-    window.addEventListener(t, hide, true);
-  });
-})();
+    function hide() { current = null; box.style.display = 'none'; }
+    function place(x, y) {
+      box.style.left = x + 'px';
+      box.style.top = (y - 10) + 'px';
+    }
+    function show(host, x, y) {
+      var src = host.querySelector('.mytooltiptext');
+      if (!src) return;
+      if (current !== host) {
+        box.innerHTML = src.innerHTML;
+        box.style.borderBottomColor = src.style.borderBottomColor || '#000';
+        box.style.setProperty('--arrow_color', src.style.getPropertyValue('--arrow_color') || '#000');
+        current = host;
+      }
+      box.style.display = 'block';
+      place(x, y);
+    }
+    document.addEventListener('mouseover', function (e) {
+      var host = e.target.closest && e.target.closest('.mytooltip');
+      if (host) show(host, e.clientX, e.clientY); else if (current) hide();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!current) return;
+      if (!document.body.contains(current)) hide(); else place(e.clientX, e.clientY);
+    });
+    document.addEventListener('mouseleave', hide);
+    ['click', 'scroll', 'keydown', 'blur'].forEach(function (t) {
+      window.addEventListener(t, hide, true);
+    });
+  })();
