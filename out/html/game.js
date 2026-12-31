@@ -125,6 +125,12 @@
       window.dendryUI.saveSettings();
   };
 
+  window.toggleFont = function() {
+    var useGermania = document.body.classList.toggle('germania-font');
+    document.getElementById('font-toggle').textContent =
+        useGermania ? 'Use Georgia' : 'Use Germania One';
+  };
+  
   window.enableAnimate = function() {
       window.dendryUI.animate = true;
       window.dendryUI.saveSettings();
