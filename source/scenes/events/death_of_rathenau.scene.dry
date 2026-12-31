@@ -1,6 +1,6 @@
 title: The Death Of Rathenau..
 subtitle: Political assasination!
-view-if: year = 1922 and month = 6 and week = 4 and not rathenau_warned
+view-if: year = 1922 and month = 6 and weeks = 4 and not rathenau_warned
 max-visits: 1
 tags: event
 new-page: true
