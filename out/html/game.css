@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Germania+One&display=swap');
 body {
-  font-family: "Minion Pro", Georgia, serif;
+  --site-font: Georgia, serif;
+  font-family: var(--site-font);
+}
+
+body.germania-font {
+  --site-font: "Germania One", cursive;
+}
   --bg-color: #f3f3e3;
   --border-color: #000;
   --content-bg-color: #f3f3f3;
